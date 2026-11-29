@@ -1,7 +1,7 @@
 {
   "leetcode": {
     "totalSolved": "79",
-    "ranking": "Rank 2073902",
+    "ranking": "Rank 2074571",
     "activityData": [
       {
         "name": "May",
@@ -46,7 +46,7 @@
     "link": "https://www.kaggle.com/dharmendrapandit12/",
     "profile": {
       "tier": "Novice",
-      "datasetCount": 4,
+      "datasetCount": 5,
       "notebookCount": 2,
       "followers": 0
     },
@@ -104,6 +104,19 @@
         "notebookUrl": "https://www.kaggle.com/datasets/dharmendrapandit12/laptop-battery-health-dataset",
         "kaggleUrl": "https://www.kaggle.com/datasets/dharmendrapandit12/laptop-battery-health-dataset",
         "type": "dataset"
+      },
+      {
+        "title": "Server Machine Dataset (SMD).",
+        "description": "Data science dataset hosted on Kaggle.",
+        "datasetName": "Server Machine Dataset (SMD).",
+        "tags": [
+          "Dataset",
+          "CSV"
+        ],
+        "lastUpdated": "Nov 2026",
+        "notebookUrl": "https://www.kaggle.com/datasets/dharmendrapandit12/server-machine-dataset-smd",
+        "kaggleUrl": "https://www.kaggle.com/datasets/dharmendrapandit12/server-machine-dataset-smd",
+        "type": "dataset"
       }
     ],
     "notebooks": [
@@ -142,7 +155,7 @@
   },
   "github": {
     "username": "dharmendra-pandit",
-    "publicRepos": "33",
+    "publicRepos": "34",
     "projectActivityData": [
       {
         "name": "Q1 '25",
@@ -170,7 +183,7 @@
       },
       {
         "name": "Q4 '26",
-        "projects": 2
+        "projects": 3
       }
     ],
     "projects": [
@@ -225,19 +238,6 @@
         }
       },
       {
-        "name": "Dr.-Audit---AI-Resume-Health-Checker",
-        "description": "An intelligent Applicant Tracking System (ATS) calculator that evaluates resumes against job descriptions using a hybrid AI architecture. The system combines Python's FastAPI backend for intelligent document processing with a Telegram Bot interface for seamless user interaction.",
-        "url": "https://github.com/dharmendra-pandit/Dr.-Audit---AI-Resume-Health-Checker",
-        "homepageUrl": null,
-        "stargazerCount": 1,
-        "forkCount": 0,
-        "updatedAt": "2026-08-19T15:03:17Z",
-        "primaryLanguage": null,
-        "languages": {
-          "nodes": []
-        }
-      },
-      {
         "name": "CreditWise-Bank-AI",
         "description": "AI-powered loan approval prediction system that analyzes applicant details and predicts loan approval status using Machine Learning and Streamlit.",
         "url": "https://github.com/dharmendra-pandit/CreditWise-Bank-AI",
@@ -263,35 +263,6 @@
         }
       },
       {
-        "name": "CareerOS",
-        "description": "CareerOS helps students prepare for internships and placements through AI-powered practice, coding challenges, and company-specific assessments.",
-        "url": "https://github.com/dharmendra-pandit/CareerOS",
-        "homepageUrl": "https://careeros-puce.vercel.app",
-        "stargazerCount": 1,
-        "forkCount": 0,
-        "updatedAt": "2026-08-11T11:16:13Z",
-        "primaryLanguage": {
-          "name": "TypeScript",
-          "color": "#3178c6"
-        },
-        "languages": {
-          "nodes": [
-            {
-              "name": "TypeScript",
-              "color": "#3178c6"
-            },
-            {
-              "name": "CSS",
-              "color": "#663399"
-            },
-            {
-              "name": "JavaScript",
-              "color": "#f1e05a"
-            }
-          ]
-        }
-      },
-      {
         "name": "Insight-Cart",
         "description": "AI-powered product review analyzer built with Python and Streamlit, integrating ChatGPT and DeepSeek APIs for sentiment analysis, pros and cons summaries, price comparisons, and related product recommendations. Includes basic authentication to help prevent unauthorized access and misuse.",
         "url": "https://github.com/dharmendra-pandit/Insight-Cart",
@@ -305,6 +276,31 @@
         },
         "languages": {
           "nodes": [
+            {
+              "name": "Python",
+              "color": "#3572A5"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Server-Anomaly-Detection-Using-Isolation-Forest",
+        "description": "This project focuses on detecting anomalous behaviour in server infrastructure using Machine Learning and the Server Machine Dataset (SMD).  The objective is to identify unusual patterns in multivariate server monitoring data and distinguish normal system behaviour from potential anomalies.",
+        "url": "https://github.com/dharmendra-pandit/Server-Anomaly-Detection-Using-Isolation-Forest",
+        "homepageUrl": null,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "updatedAt": "2026-11-29T10:39:12Z",
+        "primaryLanguage": {
+          "name": "Jupyter Notebook",
+          "color": "#DA5B0B"
+        },
+        "languages": {
+          "nodes": [
+            {
+              "name": "Jupyter Notebook",
+              "color": "#DA5B0B"
+            },
             {
               "name": "Python",
               "color": "#3572A5"
