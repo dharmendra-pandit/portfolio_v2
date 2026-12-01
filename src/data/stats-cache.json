@@ -1,12 +1,8 @@
 {
   "leetcode": {
     "totalSolved": "79",
-    "ranking": "Rank 2074571",
+    "ranking": "Rank 2075289",
     "activityData": [
-      {
-        "name": "May",
-        "solved": 17
-      },
       {
         "name": "Jun",
         "solved": 26
@@ -30,6 +26,10 @@
       {
         "name": "Nov",
         "solved": 1
+      },
+      {
+        "name": "Dec",
+        "solved": 0
       }
     ]
   },
