@@ -1,11 +1,9 @@
 import { PROFILE } from '@/data/portfolio'
 import { SYSTEM_PROMPT, REFUSAL } from '@/lib/assistant/knowledge'
 import { cacheKey, checkQuestion } from '@/lib/assistant/guard'
+import { DEEPSEEK_MODEL as MODEL, DEEPSEEK_URL } from '@/lib/ai/deepseek'
 
 export const maxDuration = 30
-
-const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions'
-const MODEL = 'deepseek-flash'
 const MAX_OUTPUT_TOKENS = 280
 const HISTORY_TURNS = 4 // last 2 exchanges are enough context for follow-ups
 const GREETING_REPLY =

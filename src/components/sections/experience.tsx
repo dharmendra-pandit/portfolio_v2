@@ -5,29 +5,24 @@ import { motion, useScroll, useSpring } from 'motion/react'
 import { Section, SubHeading } from '@/components/ui/section-heading'
 import { EASE, VIEWPORT, pop, slide, stagger, trackSpotlight } from '@/components/ui/motion'
 import { EDUCATION, EXPERIENCE, formatDuration, formatRange } from '@/data/portfolio'
+import type { TimelineEntry as Entry } from '@/lib/portfolio/schema'
 import { useMounted } from '@/lib/use-mounted'
-
-type Entry = {
-  id: string
-  start: string
-  end: string | null
-  title: string
-  org: string
-  monogram: string
-  type: string
-  mode: string | null
-  place: string
-  description: string
-  skills: readonly string[]
-}
 
 export const Experience = () => (
   <Section id="experience" title="Experience">
-    <SubHeading>Employment</SubHeading>
-    <Timeline entries={EXPERIENCE} showDuration />
+    {EXPERIENCE.length > 0 && (
+      <>
+        <SubHeading>Employment</SubHeading>
+        <Timeline entries={EXPERIENCE} showDuration />
+      </>
+    )}
 
-    <SubHeading className="mt-20">Education</SubHeading>
-    <Timeline entries={EDUCATION} />
+    {EDUCATION.length > 0 && (
+      <>
+        <SubHeading className={EXPERIENCE.length > 0 ? 'mt-20' : undefined}>Education</SubHeading>
+        <Timeline entries={EDUCATION} />
+      </>
+    )}
   </Section>
 )
 
@@ -90,7 +85,7 @@ function TimelineEntry({ entry: e, showDuration }: { entry: Entry; showDuration:
             <h4 className="text-lg font-medium leading-snug text-foreground sm:text-xl">{e.title}</h4>
             <p className="mt-1 text-[15px] text-foreground/85">
               {e.org}
-              <span className="text-muted-foreground">, {e.type}</span>
+              {e.type && <span className="text-muted-foreground">, {e.type}</span>}
             </p>
           </div>
           <p className="flex items-center gap-2 pt-1 text-sm tabular-nums text-muted-foreground">
@@ -109,23 +104,26 @@ function TimelineEntry({ entry: e, showDuration }: { entry: Entry; showDuration:
         </div>
 
         <p className="mt-1 text-sm text-muted-foreground">
-          {e.place}
-          {e.mode && `, ${e.mode}`}
+          {[e.place, e.mode].filter(Boolean).join(', ')}
         </p>
 
-        <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground">{e.description}</p>
+        {e.description && (
+          <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground">{e.description}</p>
+        )}
 
-        <motion.ul variants={stagger(0.05, 0.25)} aria-label="Skills" className="mt-5 flex flex-wrap gap-2">
-          {e.skills.map((skill) => (
-            <motion.li
-              key={skill}
-              variants={pop}
-              className="rounded-full border border-border bg-pill/60 px-3 py-1 text-[13px] text-foreground/85 transition-colors duration-300 group-hover:border-brass/30"
-            >
-              {skill}
-            </motion.li>
-          ))}
-        </motion.ul>
+        {e.skills.length > 0 && (
+          <motion.ul variants={stagger(0.05, 0.25)} aria-label="Skills" className="mt-5 flex flex-wrap gap-2">
+            {e.skills.map((skill) => (
+              <motion.li
+                key={skill}
+                variants={pop}
+                className="rounded-full border border-border bg-pill/60 px-3 py-1 text-[13px] text-foreground/85 transition-colors duration-300 group-hover:border-brass/30"
+              >
+                {skill}
+              </motion.li>
+            ))}
+          </motion.ul>
+        )}
       </motion.article>
     </motion.li>
   )

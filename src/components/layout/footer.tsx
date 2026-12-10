@@ -9,7 +9,7 @@ const LINKS = [
   { label: 'LinkedIn', href: PROFILE.links.linkedin },
   { label: 'GitHub', href: PROFILE.links.github },
   { label: 'X', href: PROFILE.links.x },
-]
+].filter((link) => link.href && link.href !== 'mailto:')
 
 export const Footer = () => (
   <footer className="relative overflow-hidden border-t border-border">

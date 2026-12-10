@@ -11,17 +11,26 @@ export interface HeroStats {
   publicRepos: number
 }
 
-const current = EXPERIENCE[0]
-const degree = EDUCATION[0]
+// Entries are sorted current-first, so the first one is the present role or degree.
+const current = EXPERIENCE[0] as (typeof EXPERIENCE)[number] | undefined
+const degree = EDUCATION[0] as (typeof EDUCATION)[number] | undefined
 const [city, ...region] = PROFILE.location.split(', ')
 
 export const Hero = ({ stats }: { stats: HeroStats }) => {
   // Laid out like the title block of an engineering drawing: the essentials, ruled and labelled.
   const facts = [
-    { label: 'Current position', value: current.title, detail: `${current.org}, since ${formatMonth(current.start)}` },
-    { label: 'Education', value: degree.short, detail: `${degree.org}, CGPA ${PROFILE.cgpa.toFixed(2)}` },
-    { label: 'Based in', value: city, detail: region.join(', ') },
-    { label: 'Focus', value: PROFILE.focus },
+    current && {
+      label: current.end ? 'Most recent position' : 'Current position',
+      value: current.title,
+      detail: `${current.org}, ${current.end ? `until ${formatMonth(current.end)}` : `since ${formatMonth(current.start)}`}`,
+    },
+    degree && {
+      label: 'Education',
+      value: degree.short || degree.title,
+      detail: PROFILE.cgpa ? `${degree.org}, CGPA ${PROFILE.cgpa.toFixed(2)}` : degree.org,
+    },
+    city && { label: 'Based in', value: city, detail: region.join(', ') },
+    PROFILE.focus && { label: 'Focus', value: PROFILE.focus },
     {
       label: 'Algorithmic problems solved',
       value: stats.problemsSolved > 0 ? `${stats.problemsSolved}+` : '—',
@@ -32,7 +41,7 @@ export const Hero = ({ stats }: { stats: HeroStats }) => {
       value: stats.publicRepos > 0 ? `${stats.publicRepos} public repositories` : 'Public repositories',
       detail: 'GitHub',
     },
-  ]
+  ].filter((fact): fact is { label: string; value: string; detail?: string } => Boolean(fact))
 
   return (
     <section id="home" aria-labelledby="home-title" className="relative isolate overflow-hidden">
@@ -60,7 +69,14 @@ export const Hero = ({ stats }: { stats: HeroStats }) => {
             <span className="animate-pulse-ring absolute inset-0 rounded-full bg-brass" />
             <span className="relative size-2 rounded-full bg-brass" />
           </span>
-          {current.title} at <span className="font-medium text-foreground">{current.org}</span>
+          {current ? (
+            <>
+              {current.end ? 'Previously ' : ''}
+              {current.title} at <span className="font-medium text-foreground">{current.org}</span>
+            </>
+          ) : (
+            PROFILE.role
+          )}
         </motion.p>
 
         <h1

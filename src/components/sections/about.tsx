@@ -1,15 +1,18 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { BrainCircuit, CloudCog, ServerCog } from 'lucide-react'
+import { BrainCircuit, ChartNoAxesCombined, CloudCog, Layers, MonitorSmartphone, ServerCog } from 'lucide-react'
 import { Section, SubHeading } from '@/components/ui/section-heading'
 import { VIEWPORT, rise, stagger, trackSpotlight } from '@/components/ui/motion'
 import { ABOUT, SERVICES } from '@/data/portfolio'
 
-const ICONS: Record<(typeof SERVICES)[number]['id'], typeof ServerCog> = {
+// Service ids come from the content file; unknown ones get a neutral icon.
+const ICONS: Record<string, typeof ServerCog> = {
   backend: ServerCog,
   genai: BrainCircuit,
   devops: CloudCog,
+  frontend: MonitorSmartphone,
+  data: ChartNoAxesCombined,
 }
 
 export const About = () => (
@@ -28,7 +31,7 @@ export const About = () => (
       ))}
     </motion.div>
 
-    <SubHeading className="mt-16">Areas of practice</SubHeading>
+    {SERVICES.length > 0 && <SubHeading className="mt-16">Areas of practice</SubHeading>}
     <motion.ul
       initial="hidden"
       whileInView="show"
@@ -37,7 +40,7 @@ export const About = () => (
       className="mt-6 grid gap-4 md:grid-cols-3"
     >
       {SERVICES.map(({ id, title, desc }) => {
-        const Icon = ICONS[id]
+        const Icon = ICONS[id] ?? Layers
         return (
           <motion.li
             key={id}

@@ -1,13 +1,15 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { Binary, BrainCircuit, Braces, Database, Infinity as InfinityIcon, Server, Wrench } from 'lucide-react'
+import { Binary, BrainCircuit, Braces, Database, Infinity as InfinityIcon, Layers, MonitorSmartphone, Server, Wrench } from 'lucide-react'
 import { Section } from '@/components/ui/section-heading'
 import { VIEWPORT, pop, stagger } from '@/components/ui/motion'
 import { SKILL_CATEGORIES } from '@/data/portfolio'
 
-const ICONS: Record<(typeof SKILL_CATEGORIES)[number]['id'], typeof Server> = {
+// Category ids come from the content file; unknown ones get a neutral icon.
+const ICONS: Record<string, typeof Server> = {
   languages: Braces,
+  frontend: MonitorSmartphone,
   backend: Server,
   'ai-ml': BrainCircuit,
   devops: InfinityIcon,
@@ -20,7 +22,7 @@ export const Skills = () => (
   <Section id="skills" title="Skills">
     <dl className="border-t border-border">
       {SKILL_CATEGORIES.map((cat) => {
-        const Icon = ICONS[cat.id]
+        const Icon = ICONS[cat.id.replace(/-\d+$/, '')] ?? Layers
         return (
           <motion.div
             key={cat.id}
