@@ -2,9 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Sans, IBM_Plex_Serif, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
-import { SmoothScroll } from '@/components/ui/smooth-scroll'
-import { Navbar } from '@/components/layout/navbar'
-import { ChatAssistant } from '@/components/ui/chat-assistant'
 
 const fontSans = IBM_Plex_Sans({
   variable: '--font-sans',
@@ -53,18 +50,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="relative overflow-x-clip bg-background text-foreground" suppressHydrationWarning>
+        {/* Site chrome (navbar, chat, smooth scroll) lives in (site)/layout.tsx, so /admin stays plain. */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <SmoothScroll>
-            <a
-              href="#about"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-sm focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
-            >
-              Skip to content
-            </a>
-            <Navbar />
-            {children}
-            <ChatAssistant />
-          </SmoothScroll>
+          {children}
         </ThemeProvider>
       </body>
     </html>

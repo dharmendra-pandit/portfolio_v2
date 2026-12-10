@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Admin panel
+
+Sign in at `/admin`, upload your résumé (PDF) and the portfolio's content is filled in from it. You review and edit
+it, then publish. Content lives in `src/data/portfolio.json`. Set `ADMIN_PASSWORD` (12+ characters) to enable the
+panel. Architecture, diagrams and every setting are in [docs/admin-architecture.md](docs/admin-architecture.md).
+
 ## Getting Started
 
 First, run the development server:

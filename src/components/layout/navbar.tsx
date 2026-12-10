@@ -23,7 +23,7 @@ const SOCIALS = [
   { label: 'LinkedIn', href: PROFILE.links.linkedin },
   { label: 'GitHub', href: PROFILE.links.github },
   { label: 'X', href: PROFILE.links.x },
-]
+].filter((link) => link.href)
 
 export const Navbar = () => {
   const { resolvedTheme, setTheme } = useTheme()

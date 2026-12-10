@@ -75,21 +75,27 @@ export const Contact = () => {
               </span>
             </span>
           </Detail>
-          <Detail label="Phone">
-            <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="link">
-              {PROFILE.phone}
-            </a>
-          </Detail>
-          <Detail label="LinkedIn">
-            <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" className="link">
-              {host(PROFILE.links.linkedin)}
-            </a>
-          </Detail>
-          <Detail label="GitHub">
-            <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="link">
-              {host(PROFILE.links.github)}
-            </a>
-          </Detail>
+          {PROFILE.phone && (
+            <Detail label="Phone">
+              <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="link">
+                {PROFILE.phone}
+              </a>
+            </Detail>
+          )}
+          {PROFILE.links.linkedin && (
+            <Detail label="LinkedIn">
+              <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+                {host(PROFILE.links.linkedin)}
+              </a>
+            </Detail>
+          )}
+          {PROFILE.links.github && (
+            <Detail label="GitHub">
+              <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="link">
+                {host(PROFILE.links.github)}
+              </a>
+            </Detail>
+          )}
           <Detail label="Location">{PROFILE.location}</Detail>
         </motion.dl>
 
