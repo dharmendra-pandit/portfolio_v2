@@ -313,7 +313,7 @@
   "docker": {
     "username": "iampanditji",
     "link": "https://hub.docker.com/u/iampanditji",
-    "pullCount": 175,
+    "pullCount": 177,
     "starCount": 1,
     "reposCount": 3,
     "repositories": [
@@ -322,7 +322,7 @@
         "description": "Simple Node.js project with Docker and Docker Hub integration.",
         "url": "https://hub.docker.com/r/iampanditji/simple-node-project",
         "starCount": 1,
-        "pullCount": 46,
+        "pullCount": 47,
         "lastUpdated": "Jul 2026",
         "tags": [
           "Monitoring & observability",
@@ -350,7 +350,7 @@
         "description": "Production-ready React frontend served with Nginx, providing a fast and responsive user interface ",
         "url": "https://hub.docker.com/r/iampanditji/simple-blogpost-frontend",
         "starCount": 0,
-        "pullCount": 61,
+        "pullCount": 62,
         "lastUpdated": "Jul 2026",
         "tags": [
           "Databases & storage",
