@@ -288,9 +288,9 @@
         "description": "This project focuses on detecting anomalous behaviour in server infrastructure using Machine Learning and the Server Machine Dataset (SMD).  The objective is to identify unusual patterns in multivariate server monitoring data and distinguish normal system behaviour from potential anomalies.",
         "url": "https://github.com/dharmendra-pandit/Server-Anomaly-Detection-Using-Isolation-Forest",
         "homepageUrl": null,
-        "stargazerCount": 0,
+        "stargazerCount": 1,
         "forkCount": 0,
-        "updatedAt": "2026-11-29T10:39:12Z",
+        "updatedAt": "2026-12-20T19:28:32Z",
         "primaryLanguage": {
           "name": "Jupyter Notebook",
           "color": "#DA5B0B"
